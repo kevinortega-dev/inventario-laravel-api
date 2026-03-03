@@ -1,59 +1,139 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📦 Inventario y Conciliación  
+Sistema de gestión de productos desarrollado con **Laravel 12 + Inertia + React + MySQL**.
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyecto personal enfocado en buenas prácticas de desarrollo backend y frontend, incluyendo API REST, validaciones, relaciones Eloquent y testing automatizado.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Tecnologías Utilizadas
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.3+
+- Laravel 12
+- MySQL (Laragon)
+- Inertia.js + React
+- Vite
+- TailwindCSS
+- PHPUnit (Feature + Unit Tests)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## ✨ Funcionalidades
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 🔐 Autenticación
+- Registro
+- Login
+- Logout
+- Perfil de usuario
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 📦 Productos
+- Crear producto
+- Editar producto
+- Eliminar producto
+- Listado paginado
+- Filtro por SKU o nombre
+- Estado activo/inactivo
+- Relación con categorías
 
-## Laravel Sponsors
+### 🗂 Categorías
+- Relación 1:N (Category → Products)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 🌐 API REST
+- `GET /api/products`
+- `GET /api/products/{id}`
+- `POST /api/products`
+- `PUT /api/products/{id}`
+- `DELETE /api/products/{id}`
 
-### Premium Partners
+Incluye paginación y filtro por búsqueda.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 🧪 Testing
+- Feature Test para API
+- Unit Test para normalización de precio
+- Todos los tests pasando correctamente
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🛠 Instalación (Windows + Laragon)
 
-## Code of Conduct
+### 1️⃣ Clonar repositorio
+```bash
+git clone <URL_DEL_REPO>
+cd inventario
+2️⃣ Instalar dependencias backend
+composer install
+3️⃣ Instalar dependencias frontend
+npm install
+4️⃣ Configurar entorno
+copy .env.example .env
+php artisan key:generate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Editar .env con tu configuración MySQL (si es necesario).
 
-## Security Vulnerabilities
+5️⃣ Base de datos
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Crear base de datos llamada:
 
-## License
+inventario
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Luego ejecutar:
+
+php artisan migrate
+php artisan db:seed
+▶️ Levantar el proyecto
+Terminal 1 (Laravel)
+php artisan serve
+Terminal 2 (Frontend)
+npm run dev
+
+Abrir en navegador:
+
+App: http://127.0.0.1:8000/products
+
+API: http://127.0.0.1:8000/api/products
+
+📡 Ejemplo de Request API
+Crear producto
+POST /api/products
+{
+  "sku": "SKU-API-01",
+  "name": "Producto API",
+  "description": "Creado desde API",
+  "price": 9990,
+  "is_active": true,
+  "category_id": 2
+}
+🧪 Ejecutar Tests
+php artisan test
+📁 Estructura del Proyecto
+
+app/Models → Modelos Eloquent
+
+app/Http/Controllers → Controladores Web
+
+app/Http/Controllers/Api → Controladores API
+
+app/Http/Requests → Validaciones
+
+resources/js → Frontend React
+
+routes/web.php → Rutas Web
+
+routes/api.php → Rutas API
+
+tests → Tests Unit y Feature
+
+📌 Próximas Mejoras
+
+Protección de API con Laravel Sanctum
+
+Dashboard con métricas
+
+Gestión completa de categorías
+
+Dockerización
+
+Deploy en VPS o Render
+
+📄 Licencia
+
+Proyecto educativo / personal.
